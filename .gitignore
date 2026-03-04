@@ -14,6 +14,14 @@ migrate_working_dir/
 
 # Environment Variables (sensitive data)
 .env
+.env.*
+
+# Firebase sensitive files (IMPORTANT - contains API keys)
+google-services.json
+GoogleService-Info.plist
+lib/firebase_options.dart
+firebase_options.dart
+.firebase/
 
 # IntelliJ related
 *.iml
@@ -46,3 +54,12 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Android sensitive files
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# iOS sensitive files  
+ios/Runner/GoogleService-Info.plist
