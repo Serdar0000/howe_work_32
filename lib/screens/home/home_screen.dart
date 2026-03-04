@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../core/widgets/custom_button.dart';
 import '../../core/utils/snackbar_utils.dart';
+import '../notes/notes_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -209,6 +210,21 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: Colors.blue,
                 ),
                 const SizedBox(height: 32),
+
+                // Кнопка перехода к заметкам
+                CustomButton(
+                  text: 'Мои заметки',
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const NotesListScreen(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.note, size: 20),
+                ),
+                const SizedBox(height: 16),
 
                 // Кнопка выхода
                 CustomButton(

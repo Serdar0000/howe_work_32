@@ -1,1 +1,26 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"datagroupqazaqstan","appId":"1:725729971223:android:b7e111a08434ad89792052","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"datagroupqazaqstan","configurations":{"android":"1:725729971223:android:b7e111a08434ad89792052","ios":"1:725729971223:ios:4f3bb839209fa2a8792052"}}}}}}
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "datagroupqazaqstan",
+          "appId": "1:725729971223:android:b7e111a08434ad89792052",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "datagroupqazaqstan",
+          "configurations": {
+            "android": "1:725729971223:android:b7e111a08434ad89792052",
+            "ios": "1:725729971223:ios:4f3bb839209fa2a8792052"
+          }
+        }
+      }
+    }
+  }
+}

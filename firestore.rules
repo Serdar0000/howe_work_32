@@ -1,0 +1,64 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ============== NOTES COLLECTION ==============
+    match /notes/{noteId} {
+      // Функция для проверки аутентификации
+      function isSignedIn() {
+        return request.auth != null;
+      }
+      
+      // Функция для проверки владельца
+      function isOwner() {
+        return request.auth.uid == resource.data.userId;
+      }
+      
+      // Функция для проверки валидности данных
+      function isValidNote() {
+        let data = request.resource.data;
+        return data.title is string 
+          && data.title.size() > 0 
+          && data.title.size() <= 100
+          && data.description is string 
+          && data.description.size() <= 500
+          && data.status is string
+          && data.status in ['active', 'completed', 'archived']
+          && data.category is string
+          && data.category in ['personal', 'work', 'shopping', 'ideas', 'other']
+          && data.userId is string
+          && data.userId == request.auth.uid
+          && data.createdAt is timestamp
+          && data.updatedAt is timestamp
+          && data.tags is list;
+      }
+      
+      // READ: разрешено только владельцу
+      allow read: if isSignedIn() && isOwner();
+      
+      // CREATE: разрешено только аутентифицированным пользователям
+      // userId должен совпадать с uid текущего пользователя
+      allow create: if isSignedIn() 
+        && request.resource.data.userId == request.auth.uid
+        && isValidNote();
+      
+      // UPDATE: разрешено только владельцу
+      // userId не может быть изменен
+      allow update: if isSignedIn() 
+        && isOwner()
+        && request.resource.data.userId == resource.data.userId
+        && isValidNote();
+      
+      // DELETE: разрешено только владельцу
+      allow delete: if isSignedIn() && isOwner();
+    }
+    
+    // ============== ДОПОЛНИТЕЛЬНЫЕ ПРАВИЛА ==============
+    
+    // Запрещаем доступ ко всем остальным коллекциям
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
